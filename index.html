@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelulusan SMPN 1 Moga</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple-50: #EEEDFE;
+      --purple-100: #CECBF6;
+      --purple-400: #7F77DD;
+      --purple-600: #534AB7;
+      --purple-800: #3C3489;
+      --purple-900: #26215C;
+      --pink-400: #D4537E;
+      --pink-600: #993556;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      background: #f5f4fc;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(160deg, var(--purple-900) 0%, var(--purple-600) 60%, var(--pink-600) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+    }
+    .site-header svg.wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+    }
+    .header-logo {
+      width: 96px;
+      height: auto;
+      display: block;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+    .header-school {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .header-sub {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      position: relative;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-wrap {
+      flex: 1;
+      padding: 12px 16px 48px;
+      margin-top: -32px;
+    }
+
+    /* ── LOGIN CARD ── */
+    .login-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(83,74,183,0.18), 0 2px 8px rgba(83,74,183,0.08);
+      padding: 32px 28px 28px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .login-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--purple-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .login-card-icon i {
+      color: var(--purple-600);
+      font-size: 1.5rem;
+    }
+    .login-card h5 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--purple-900);
+      margin-bottom: 6px;
+    }
+    .login-card .sub-title {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--purple-800);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .field-wrap {
+      position: relative;
+    }
+    .field-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--purple-400);
+      font-size: 0.95rem;
+    }
+    .field-wrap input {
+      width: 100%;
+      border: 1.5px solid #e8e6f8;
+      border-radius: 12px;
+      padding: 13px 14px 13px 40px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #2d2d2d;
+      background: #fafafe;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .field-wrap input::placeholder { color: #bbb; }
+    .field-wrap input:focus {
+      border-color: var(--purple-400);
+      box-shadow: 0 0 0 4px rgba(127,119,221,0.12);
+      background: #fff;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple-600), var(--pink-600));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.15s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-login:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); opacity: 1; }
+    .btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .alert-msg {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: #b91c1c;
+      margin-top: 14px;
+      display: none;
+    }
+    .alert-msg.show { display: flex; align-items: center; gap: 8px; }
+
+    /* ── RESULT CARD ── */
+    #resultSection { display: none; }
+    .result-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(83,74,183,0.15), 0 2px 8px rgba(83,74,183,0.07);
+      overflow: hidden;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .result-header-strip {
+      background: linear-gradient(135deg, var(--purple-900), var(--purple-600));
+      padding: 24px 24px 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .result-header-strip .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0 auto 12px;
+      letter-spacing: -1px;
+    }
+    .result-header-strip h6 { font-weight: 700; font-size: 1rem; margin: 0; }
+    .result-header-strip small { font-size: 0.78rem; opacity: 0.8; }
+
+    .result-body { padding: 20px 24px 24px; }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0eef9;
+      gap: 12px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label {
+      font-size: 0.78rem;
+      color: #999;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .info-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2d2d2d;
+      text-align: right;
+    }
+
+    .status-badge {
+      border-radius: 14px;
+      padding: 14px 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .status-badge.lulus {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1.5px solid #bbf7d0;
+    }
+    .status-badge.tidak-lulus {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid #fecaca;
+    }
+    .status-badge i { font-size: 1.2rem; }
+
+    .btn-skl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--purple-50);
+      color: var(--purple-700, #534AB7);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--purple-100);
+      margin-bottom: 10px;
+      transition: background 0.18s;
+    }
+    .btn-skl:hover { background: var(--purple-100); color: var(--purple-800); text-decoration: none; }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #aaa;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      border: 1.5px solid #eee;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-logout:hover { background: #fafafe; color: #888; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--purple-900);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.8rem;
+      margin-top: auto;
+    }
+    .site-footer a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .site-footer a:hover { color: #fff; }
+    .site-footer strong { color: rgba(255,255,255,0.9); }
+
+    /* spinner */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .spinner.show { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      .site-header { padding: 36px 20px 90px; }
+      .login-card, .result-card { border-radius: 20px; }
+      .login-card { padding: 26px 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <img src="https://drive.google.com/thumbnail?id=1EWWaoURSOzOPtSE3UgL1ai2yPU-uY3pw&sz=w200"
+         alt="Logo SMPN 1 Moga" class="header-logo">
+    <div class="header-school">SMP NEGERI 1 MOGA</div>
+    <div class="header-sub">Pengumuman Kelulusan &mdash; Tahun Ajaran 2025/2026</div>
+    <!-- wave SVG -->
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#f5f4fc"/>
+    </svg>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-wrap">
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection">
+      <div class="login-card">
+        <div class="login-card-icon">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <h5>Cek Status Kelulusan</h5>
+        <p class="sub-title">Masukkan NISN dan tanggal lahir untuk melihat hasil</p>
+
+        <div class="field-group">
+          <label for="nisn">NISN</label>
+          <div class="field-wrap">
+            <i class="fas fa-id-card"></i>
+            <input type="text" id="nisn" placeholder="Masukkan NISN Anda" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Tanggal Lahir <span style="font-weight:400;color:#aaa;">(dd/mm/yyyy)</span></label>
+          <div class="field-wrap">
+            <i class="fas fa-calendar-alt"></i>
+            <input type="password" id="password" placeholder="Contoh: 15/06/2009">
+          </div>
+        </div>
+
+        <div class="alert-msg" id="alertMsg">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="alertText">NISN atau tanggal lahir tidak ditemukan.</span>
+        </div>
+
+        <button class="btn-login" id="btnLogin" onclick="handleLogin()">
+          <div class="spinner" id="loadingSpinner"></div>
+          <i class="fas fa-search" id="loginIcon"></i>
+          Lihat Hasil Kelulusan
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULT SECTION -->
+    <section id="resultSection">
+      <div class="result-card">
+        <div class="result-header-strip">
+          <div class="avatar" id="resAvatar">–</div>
+          <h6 id="resNama"></h6>
+          <small id="resKelas"></small>
+        </div>
+        <div class="result-body">
+
+          <div class="info-row">
+            <span class="info-label">NIS / NISN</span>
+            <span class="info-val" id="resNisNisn"></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Jenis Kelamin</span>
+            <span class="info-val" id="resJk"></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tempat, Tgl Lahir</span>
+            <span class="info-val" id="resTtl"></span>
+          </div>
+
+          <div id="resStatus" class="status-badge"></div>
+
+          <a id="resDokumen" href="#" target="_blank" class="btn-skl">
+            <i class="fas fa-file-download"></i> Unduh Dokumen SKL
+          </a>
+          <button class="btn-logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Kembali / Ganti Akun
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <strong>SMPN 1 Moga</strong> &mdash; Jl. Contoh No. 1, Kab. Pemalang<br>
+    <a href="tel:+62000000000">(0284) 000-0000</a> &bull;
+    <a href="mailto:info@smpn1moga.sch.id">info@smpn1moga.sch.id</a><br><br>
+    &copy; 2026 SMP Negeri 1 Moga. Hak Cipta Dilindungi.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function setLoading(loading) {
+      const btn = document.getElementById('btnLogin');
+      const spinner = document.getElementById('loadingSpinner');
+      const icon = document.getElementById('loginIcon');
+      btn.disabled = loading;
+      spinner.classList.toggle('show', loading);
+      icon.style.display = loading ? 'none' : '';
+    }
+
+    function showAlert(msg) {
+      const el = document.getElementById('alertMsg');
+      document.getElementById('alertText').textContent = msg;
+      el.classList.add('show');
+    }
+
+    function hideAlert() {
+      document.getElementById('alertMsg').classList.remove('show');
+    }
+
+    // ⬇ Ganti dengan URL deployment Apps Script kamu
+    const APPS_SCRIPT_URL = 'GANTI_DENGAN_URL_APPS_SCRIPT_KAMU';
+
+    async function handleLogin() {
+      hideAlert();
+      const nisn     = document.getElementById('nisn').value.trim();
+      const password = document.getElementById('password').value.trim();
+      if (!nisn || !password) {
+        showAlert('Harap isi NISN dan tanggal lahir terlebih dahulu.');
+        return;
+      }
+      setLoading(true);
+      try {
+        const url  = `${APPS_SCRIPT_URL}?nisn=${encodeURIComponent(nisn)}&password=${encodeURIComponent(password)}`;
+        const res  = await fetch(url);
+        const data = await res.json();
+        setLoading(false);
+        if (data.success) {
+          showResult(data);
+        } else {
+          showAlert(data.message || 'NISN atau password tidak ditemukan.');
+        }
+      } catch (err) {
+        setLoading(false);
+        showAlert('Gagal terhubung ke server. Periksa koneksi internet.');
+      }
+    }
+
+    function getInitials(name) {
+      if (!name) return '?';
+      const parts = name.trim().split(' ');
+      if (parts.length === 1) return parts[0][0].toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showResult(data) {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('resultSection').style.display = 'block';
+
+      document.getElementById('resAvatar').textContent = getInitials(data.nama);
+      document.getElementById('resNama').textContent = data.nama || '-';
+      document.getElementById('resKelas').textContent = data.kelas || '-';
+      document.getElementById('resNisNisn').textContent = (data.nis || '-') + ' / ' + (data.nisn || '-');
+      document.getElementById('resJk').textContent = data.jk || '-';
+      document.getElementById('resTtl').textContent = (data.tempatLahir || '-') + ', ' + (data.tanggalLahir || '-');
+
+      const statusEl = document.getElementById('resStatus');
+      const lulus = String(data.status).toUpperCase() === 'LULUS';
+      statusEl.className = 'status-badge ' + (lulus ? 'lulus' : 'tidak-lulus');
+      statusEl.innerHTML = lulus
+        ? '<i class="fas fa-check-circle"></i> Dinyatakan <strong>LULUS</strong>'
+        : '<i class="fas fa-times-circle"></i> Dinyatakan <strong>TIDAK LULUS</strong>';
+
+      const docLink = document.getElementById('resDokumen');
+      if (data.linkDokumen) {
+        docLink.href = data.linkDokumen;
+        docLink.style.display = '';
+      } else {
+        docLink.style.display = 'none';
+      }
+    }
+
+    function logout() {
+      document.getElementById('resultSection').style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('nisn').value = '';
+      document.getElementById('password').value = '';
+      hideAlert();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+</body>
+</html>
